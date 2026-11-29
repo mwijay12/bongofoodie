@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Send, Sparkles, Loader2, Utensils, Plus, ShoppingBag, Check, Image as ImageIcon, Volume2, VolumeX, Globe } from 'lucide-react';
 import { useCartStore } from '@/store/cart.store';
 import { stripMarkdown } from '@/lib/plainText';
+import GradientASCII from '@/components/GradientASCII';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -262,8 +263,46 @@ export default function ChefAiPage() {
   ];
 
   return (
-    <div className="flex flex-col lg:flex-row gap-6 min-h-[60vh] lg:min-h-[calc(100vh-100px)] py-4 max-w-6xl mx-auto">
-      
+    <div className="max-w-6xl mx-auto space-y-5 py-4">
+
+      {/* Chef AI hero: the ASCII light field gives the page a signature
+          moment the way the reference site does with its gradient type. */}
+      <section className="relative overflow-hidden rounded-3xl bg-ember min-h-[190px] md:min-h-[220px] flex items-end p-6 md:p-8 shadow-lg shadow-ember/20">
+        <div className="ascii-panel" aria-hidden="true">
+          <GradientASCII
+            colors={['#F26522', '#FFC24B', '#FAF7F2', '#11543A']}
+            shape="rise"
+            characters=" ·:+=xX#@"
+            cellSize={16}
+            density={0.62}
+            glyphOpacity={0.72}
+            gradientOpacity={0.85}
+            glow={0.28}
+            flicker={0.14}
+            softness={0.62}
+            scale={1.15}
+            flow={0.62}
+            speed={0.85}
+            grain={0.1}
+            variation={2}
+            mouseInteraction={false}
+          />
+        </div>
+        <div className="relative z-10 max-w-xl">
+          <p className="font-heading text-[11px] font-extrabold uppercase tracking-[0.3em] text-gold">
+            Chef Atelier AI
+          </p>
+          <h1 className="font-display text-2xl md:text-4xl font-extrabold text-cream tracking-tight mt-2">
+            Hujui kula nini leo?
+          </h1>
+          <p className="text-xs md:text-sm text-cream/70 font-medium mt-2 max-w-md leading-relaxed">
+            Uliza kwa Kiswahili au Kiingereza. Chef AI atakupendekeza sahani, bei na viungo.
+          </p>
+        </div>
+      </section>
+
+      <div className="flex flex-col lg:flex-row gap-6 min-h-[60vh] lg:min-h-[calc(100vh-100px)]">
+
       {/* Left Chat Column */}
       <div className="flex-1 flex flex-col h-full bg-white border border-border rounded-3xl p-5 shadow-sm">
         
@@ -540,6 +579,7 @@ export default function ChefAiPage() {
           </div>
         )}
 
+      </div>
       </div>
 
     </div>

@@ -74,3 +74,74 @@ each box contains exactly one object with no bleed from its neighbour.
   `aria-expanded` on the toggle, `alt=""` on the decorative plates.
 - Visible `:focus-visible` ring; the buy button is a real link to `/search`.
 - Nothing animates a layout property — only `transform` and `opacity`.
+
+---
+
+# Grain, ASCII and splash (React Bits integration)
+
+Three React Bits effects were integrated for a "want to come back" feel.
+Each one is a WebGL2 component with the same non-negotiables: paused
+off-screen and on background tabs, DPR capped at 2, one still frame under
+`prefers-reduced-motion`, and a CSS fallback surface so a device without
+WebGL2 never shows a transparent hole.
+
+## `Grainient` — `web/src/components/Grainient.tsx`
+
+A drifting gradient field with silk shading and animated film grain.
+
+| Where | Use | Why |
+| --- | --- | --- |
+| `SplashScreen` | full-bleed ember field behind the wordmark | warm, moving, unmistakably "not a template" |
+| Home hero (`styles.heroGrain`) | masked to the right-hand plate side | gives the ember panel film-stock texture without washing out the headline column |
+
+Tuned down from the defaults for the brand: `speed 0.5–0.55`,
+`grainAmount 0.09–0.11`, `silk 0.4`, palette running
+ember → deep brown → burnt orange → primary → gold.
+
+Pointer interaction is **off**; the storefront already owns Lenis
+scrolling, magnetic CTAs and card tilt, and a fourth pointer system
+competing for the same events reads as jitter.
+
+## `GradientASCII` — `web/src/components/GradientASCII.tsx`
+
+A light field drawn out of characters.
+
+Used once, as the Chef AI page hero (`shape="rise"`), with a warm palette
+and a warm glyph ramp (`' ·:+=xX#@'`). It is the page's signature moment
+the way the reference site uses gradient type — a single loud beat rather
+than a texture on every surface.
+
+Also off for pointer interaction, for the same reason as above.
+
+## `SplashScreen` — `web/src/components/SplashScreen.tsx`
+
+The "I want to open it again" moment:
+
+1. Grainient blooms.
+2. `BONGO` and `FOODIE` rise out of their own masks (two-word stagger).
+3. A gold gradient rule draws left to right.
+4. The tagline fades up.
+5. The whole plate wipes up and out (`power4.inOut`), ~1.9 s total.
+
+Deliberate limits:
+
+- **Once per session** (`sessionStorage: bongo_splash_seen`). It is a
+  welcome, not a tax on every navigation.
+- **Never blocks input.** The overlay is `pointer-events: none`; the
+  wordmark is `aria-hidden` because it repeats the nav's own label.
+- **No splash for `prefers-reduced-motion`**, and no splash if
+  `sessionStorage` is unavailable *and* already seen (private mode just
+  shows it again).
+- Scroll is locked only for the ~1.9 s it is on screen, via
+  `html.splash-active`, which Lenis also reads.
+- Mount is deferred by one `requestAnimationFrame` so the first paint is
+  the real page — the splash never delays content.
+
+## Verification
+
+- `next build` passes (17 routes) and `eslint` reports nothing for the
+  three new components (the repo's pre-existing `any` errors in
+  `supabaseDb.ts` and the admin pages are untouched).
+- `/`, `/chef-ai`, `/search`, `/cart`, `/profile` all return 200.
+- Both component stylesheets are emitted and served
+  (`grainient-container`, `splash-mask` found in the page's CSS bundles).

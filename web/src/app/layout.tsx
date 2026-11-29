@@ -71,6 +71,7 @@ import CartDrawer from "@/components/CartDrawer";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollProgress from "@/components/ScrollProgress";
 import PageTransition from "@/components/PageTransition";
+import SplashScreen from "@/components/SplashScreen";
 import TextSizeControl from "@/components/TextSizeControl";
 import { appRelease, appReleaseUrl, appReleasePageUrl } from "@/lib/appRelease";
 import { contact, contactLinks } from "@/lib/contact";
@@ -98,6 +99,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full bg-background-warm text-foreground-dark antialiased font-sans flex flex-col">
         <SmoothScroll />
+        <SplashScreen />
         <ScrollProgress />
         <PageTransition />
         <Navbar />
