@@ -12,13 +12,13 @@ import { repoUrl } from '@/lib/repo';
  * needs to be reflected.
  */
 export const appRelease = {
-  tag: 'showcase-v3',
+  tag: 'showcase-20261201-webpolish',
   /** Bumped in the same commit as `tag`; shown as "Build …" next to the button. */
-  commit: '6db3987',
+  commit: 'fcba679',
   fileName: 'app-release.apk',
-  /** Human-readable size of the published asset (50,403,653 bytes). */
-  size: '48.1 MB',
-  sizeBytes: 50_403_653,
+  /** Human-readable size of the published asset (50,291,474 bytes). */
+  size: '48.0 MB',
+  sizeBytes: 50_291_474,
   appVersion: '2.0.0',
   minAndroid: 'Android 7.0+',
 } as const;

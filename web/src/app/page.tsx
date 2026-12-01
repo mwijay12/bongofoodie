@@ -8,6 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, ArrowUpRight, Clock, Flame, MessageCircle, Star } from 'lucide-react';
 import Logo from '@/components/Logo';
 import Magnetic from '@/components/Magnetic';
+import Grainient from '@/components/Grainient';
 import SwahiliTrivia from '@/components/SwahiliTrivia';
 import { countUp, isFinePointer, splitWords } from '@/lib/motion';
 import { contact, contactLinks } from '@/lib/contact';
@@ -298,6 +299,21 @@ export default function Home() {
     <div className={styles.home} ref={root}>
       {/* ─────────────────────────── HERO ─────────────────────────── */}
       <section className={styles.hero} ref={heroRef} aria-labelledby="home-title">
+        {/* Grain field behind the plate: warms the ember panel and gives the
+            hero the film-stock texture the reference site is built on. */}
+        <div className={styles.heroGrain} aria-hidden="true">
+          <Grainient
+            colors={['#16100B', '#241A12', '#7A3A12', '#F26522', '#FFC24B']}
+            angle={128}
+            flow={0.55}
+            silk={0.4}
+            grainAmount={0.09}
+            speed={0.5}
+            scale={1.15}
+            softness={0.95}
+            contrast={1.04}
+          />
+        </div>
         <div className={styles.heroCopy}>
           <p className={`${styles.eyebrow} ${styles.heroFade}`}>
             <span className={styles.dot} aria-hidden="true" />

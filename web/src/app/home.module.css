@@ -138,12 +138,21 @@
   min-height: 640px;
   padding: clamp(24px, 3.4vw, 44px);
   border-radius: var(--radius);
-  background:
-    radial-gradient(80% 120% at 78% 8%, rgba(242, 101, 34, 0.22) 0%, transparent 62%),
-    radial-gradient(70% 90% at 12% 92%, rgba(17, 84, 58, 0.2) 0%, transparent 60%),
-    var(--ember);
+  background: var(--ember);
   color: var(--cream);
   overflow: hidden;
+  isolation: isolate;
+}
+/* Grain field sits under the copy and the plate, and is masked so it never
+   washes out the left column where the headline lives. */
+.heroGrain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.9;
+  mask-image: linear-gradient(100deg, transparent 0%, rgba(0, 0, 0, 0.35) 34%, #000 72%);
+  -webkit-mask-image: linear-gradient(100deg, transparent 0%, rgba(0, 0, 0, 0.35) 34%, #000 72%);
 }
 .heroCopy {
   position: relative;
